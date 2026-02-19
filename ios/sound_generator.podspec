@@ -4,7 +4,7 @@
 #
 Pod::Spec.new do |s|
   s.name             = 'sound_generator'
-  s.version          = '0.0.11'
+  s.version          = '0.0.12'
   s.summary          = 'A new Flutter plugin.'
   s.description      = <<-DESC
 A new Flutter plugin.
@@ -24,8 +24,7 @@ A new Flutter plugin.
   # # Flutter.framework does not contain a i386 slice.
   # s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'i386' }
   # Flutter.framework does not contain a i386 slice. Only x86_64 simulators are supported.
-  s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'arm64', 'ENABLE_TESTABILITY' => 'YES' }
-  s.user_target_xcconfig = { 'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'arm64' }
+  s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'ENABLE_TESTABILITY' => 'YES' }
   s.swift_version = '5.0'
   s.library = 'c++'
   s.xcconfig = {
