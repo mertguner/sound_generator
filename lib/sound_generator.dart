@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/services.dart';
-import 'package:sound_generator/waveTypes.dart';
+import 'package:sound_generator_advanced/waveTypes.dart';
 
 class SoundGenerator {
   static const MethodChannel _channel = const MethodChannel('sound_generator');

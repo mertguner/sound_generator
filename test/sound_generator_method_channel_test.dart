@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sound_generator/sound_generator_method_channel.dart';
+import 'package:sound_generator_advanced/sound_generator_method_channel.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

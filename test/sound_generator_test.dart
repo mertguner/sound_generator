@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sound_generator/sound_generator_platform_interface.dart';
-import 'package:sound_generator/sound_generator_method_channel.dart';
+import 'package:sound_generator_advanced/sound_generator_platform_interface.dart';
+import 'package:sound_generator_advanced/sound_generator_method_channel.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 
 class MockSoundGeneratorPlatform
@@ -22,6 +22,6 @@ void main() {
     MockSoundGeneratorPlatform fakePlatform = MockSoundGeneratorPlatform();
     SoundGeneratorPlatform.instance = fakePlatform;
 
-    expect(await initialPlatform.getPlatformVersion(), '42');
+    expect(await SoundGeneratorPlatform.instance.getPlatformVersion(), '42');
   });
 }

@@ -363,3 +363,9 @@ obj/
 
 # VSCode
 .vscode/
+
+# Swift Package Manager
+.build/
+.swiftpm/
+**/ios/FlutterFramework/
+**/ios/Flutter/ephemeral/

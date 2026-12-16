@@ -1,35 +1,41 @@
 import AudioKit
 import Flutter
+import SoundpipeAudioKit
 import UIKit
 
-public class SwiftSoundGeneratorPlugin: NSObject, FlutterPlugin {
+@objc(SoundGeneratorPlugin)
+public class SoundGeneratorPlugin: NSObject, FlutterPlugin {
   var onChangeIsPlaying: BetterEventChannel?
   var onOneCycleDataHandler: BetterEventChannel?
   // This is not used yet.
   var sampleRate: Int = 48000
   var isPlaying: Bool = false
 
-  var oscillator: AKMorphingOscillator = AKMorphingOscillator(waveformArray: [
-    AKTable(.sine),
-    AKTable(.square),
-    AKTable(.triangle),
-    AKTable(.sawtooth),
+  let engine = AudioEngine()
+  var oscillator: MorphingOscillator = MorphingOscillator(waveformArray: [
+    Table(.sine),
+    Table(.square),
+    Table(.triangle),
+    Table(.sawtooth),
   ])
-  var panner: AKPanner?
-  var mixer: AKMixer?
+  var panner: Panner?
+  var mixer: Mixer?
 
   public static func register(with registrar: FlutterPluginRegistrar) {
-    /*let instance =*/ _ = SwiftSoundGeneratorPlugin(registrar: registrar)
+    _ = SoundGeneratorPlugin(registrar: registrar)
+  }
+
+  public override init() {
+    super.init()
   }
 
   public init(registrar: FlutterPluginRegistrar) {
     super.init()
-    self.panner = AKPanner(self.oscillator, pan: 0.0)
-    self.mixer = AKMixer(self.panner!)
+    self.panner = Panner(self.oscillator, pan: 0.0)
+    self.mixer = Mixer(self.panner!)
     self.mixer!.volume = 1.0
-    AKSettings.disableAVAudioSessionCategoryManagement = true
-    AKSettings.disableAudioSessionDeactivationOnStop = true
-    AKManager.output = self.mixer!
+    Settings.disableAVAudioSessionCategoryManagement = true
+    self.engine.output = self.mixer!
     let methodChannel = FlutterMethodChannel(
       name: "sound_generator", binaryMessenger: registrar.messenger())
     self.onChangeIsPlaying = BetterEventChannel(
@@ -45,102 +51,88 @@ public class SwiftSoundGeneratorPlugin: NSObject, FlutterPlugin {
     switch call.method {
     case "getPlatformVersion":
       result("iOS " + UIDevice.current.systemVersion)
-      break
     case "init":
-      //let args = call.arguments as! [String: Any]
-      //let sampleRate = args["sampleRate"] as Int
       self.oscillator.frequency = 400
       do {
-        try AKManager.start()
+        try self.engine.start()
         result(true)
       } catch {
         result(
           FlutterError(
             code: "init_error",
-            message: "Unable to start AKManager",
+            message: "Unable to start AudioEngine: \(error.localizedDescription)",
             details: ""))
       }
-      break
     case "release":
+      self.oscillator.stop()
+      self.engine.stop()
+      self.isPlaying = false
       result(nil)
-      break
     case "play":
       self.oscillator.start()
-      onChangeIsPlaying!.sendEvent(event: true)
+      self.isPlaying = true
+      onChangeIsPlaying?.sendEvent(event: true)
       result(nil)
-      break
     case "stop":
       self.oscillator.stop()
-      onChangeIsPlaying!.sendEvent(event: false)
+      self.isPlaying = false
+      onChangeIsPlaying?.sendEvent(event: false)
       result(nil)
-      break
     case "dB":
       if self.mixer!.volume >= 0.000001 {
-        result(20.0 * log10(self.mixer!.volume))
+        result(Double(20.0 * log10(self.mixer!.volume)))
+      } else {
+        result(-120.0)
       }
-      result(-120.0)
-      break
     case "volume":
-      result(self.mixer!.volume)
-      break
+      result(Double(self.mixer!.volume))
     case "isPlaying":
       result(self.isPlaying)
-      break
     case "setAutoUpdateOneCycleSample":
       result(nil)
-      break
     case "setFrequency":
       let args = call.arguments as! [String: Any]
-      self.oscillator.frequency = args["frequency"] as! Double
+      self.oscillator.frequency = AUValue((args["frequency"] as! NSNumber).doubleValue)
       result(nil)
-      break
     case "setWaveform":
       let args = call.arguments as! [String: Any]
       let waveType = args["waveType"] as! String
 
       switch waveType {
-
       case "SINUSOIDAL":
         self.oscillator.index = 0
-
       case "SQUAREWAVE":
         self.oscillator.index = 1
-
       case "TRIANGLE":
         self.oscillator.index = 2
-
       case "SAWTOOTH":
         self.oscillator.index = 3
-
       default:
         self.oscillator.index = 0
       }
 
       result(nil)
-      break
     case "setBalance":
       let args = call.arguments as! [String: Any]
-      self.panner!.pan = args["balance"] as! Double
-      break
+      self.panner!.pan = AUValue((args["balance"] as! NSNumber).doubleValue)
+      result(nil)
     case "setVolume":
       let args = call.arguments as! [String: Any]
-      let volume = max(0, min(1, args["volume"] as! Double))
-      self.mixer!.volume = volume
+      let volume = max(0, min(1, (args["volume"] as! NSNumber).doubleValue))
+      self.mixer!.volume = AUValue(volume)
       result(nil)
-      break
     case "setDecibel":
       let args = call.arguments as! [String: Any]
-      let dB = max(0, min(-20, args["dB"] as! Double))
-      let lineerVolume = pow(10.0, dB / 20.0)
-      self.mixer!.volume = lineerVolume
+      let dB = max(-120.0, min(0.0, (args["dB"] as! NSNumber).doubleValue))
+      let linearVolume = pow(10.0, dB / 20.0)
+      self.mixer!.volume = AUValue(linearVolume)
       result(nil)
-      break
     case "getSampleRate":
       result(self.sampleRate)
-      break
     case "refreshOneCycleData":
       result(nil)
-      break
+    case "setCleanStart":
+      result(nil)
     default:
       result(FlutterMethodNotImplemented)
     }
