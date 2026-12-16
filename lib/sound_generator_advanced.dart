@@ -1,2 +1,2 @@
 export 'sound_generator.dart';
-export 'waveTypes.dart';
+export 'wave_types.dart';

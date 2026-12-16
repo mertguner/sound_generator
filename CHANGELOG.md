@@ -1,3 +1,8 @@
+## 2.0.0
+
+- **Breaking:** Renamed `waveTypes.dart` to `wave_types.dart` and `enum waveTypes` to `enum WaveTypes` to conform to Dart static analysis naming conventions (`file_names`, `camel_case_types`)
+- Added `sound_generator_advanced.dart` barrel export and cleaned up Dart lints
+
 ## 1.0.0
 
 - **Package renamed** from `sound_generator` to [`sound_generator_advanced`](https://pub.dev/packages/sound_generator_advanced) for independent publication on pub.dev

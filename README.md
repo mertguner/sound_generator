@@ -27,7 +27,7 @@ Community-maintained fork of [mertguner/sound_generator](https://github.com/mert
 1. Add the plugin to your `pubspec.yaml` file:
    ```yaml
    dependencies:
-     sound_generator_advanced: ^1.0.0
+     sound_generator_advanced: ^2.0.0
    ```
 
 2. Run **flutter pub get** to fetch the package.
@@ -35,12 +35,12 @@ Community-maintained fork of [mertguner/sound_generator](https://github.com/mert
 3. Import and utilize the plugin in your Dart code:
    ```dart
    import 'package:sound_generator_advanced/sound_generator.dart';
-   import 'package:sound_generator_advanced/waveTypes.dart';
+   import 'package:sound_generator_advanced/wave_types.dart';
    ```
 
 ### Migrating from `sound_generator`
 
-Replace `sound_generator` with `sound_generator_advanced` in your `pubspec.yaml` and update your imports from `package:sound_generator/...` to `package:sound_generator_advanced/...`. All Dart classes and method signatures stay the same.
+Replace `sound_generator` with `sound_generator_advanced` in your `pubspec.yaml` and update your imports from `package:sound_generator/...` to `package:sound_generator_advanced/...`. In `2.0.0+`, `waveTypes.dart` / `waveTypes` were renamed to `wave_types.dart` / `WaveTypes`.
 
 > **Note (iOS):** Because AudioKit 5 is distributed via Swift Package Manager only, your Flutter project must have Flutter Swift Package Manager enabled (default in Flutter 3.44+).
 

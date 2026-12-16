@@ -4,7 +4,7 @@
 #
 Pod::Spec.new do |s|
   s.name             = 'sound_generator_advanced'
-  s.version          = '1.0.0'
+  s.version          = '2.0.0'
   s.summary          = 'Procedural audio generator plugin for Flutter with smooth frequency transitions and waveform visualization.'
   s.description      = <<-DESC
 Sound Generator is a procedural audio plugin for Flutter applications. It enables smooth frequency transitions and allows users to visualize signal waveforms in real-time.
