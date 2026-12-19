@@ -1,3 +1,16 @@
+## 2.0.0
+
+- **Breaking:** Renamed `waveTypes.dart` to `wave_types.dart` and `enum waveTypes` to `enum WaveTypes` to conform to Dart static analysis naming conventions (`file_names`, `camel_case_types`)
+- Added `sound_generator_advanced.dart` barrel export and cleaned up Dart lints
+
+## 1.0.0
+
+- **Package renamed** from `sound_generator` to [`sound_generator_advanced`](https://pub.dev/packages/sound_generator_advanced) for independent publication on pub.dev
+- **Fork lineage:** community-maintained continuation of [mertguner/sound_generator](https://github.com/mertguner/sound_generator)
+- **Maintainer:** [Nafis Kabbo](mailto:nafiskabbo30@gmail.com)
+- Adds iOS Swift Package Manager (SPM) support by upgrading iOS audio dependencies to AudioKit 5 and SoundpipeAudioKit (minimum iOS 13.0; SPM-only on iOS as AudioKit 5 dropped CocoaPods)
+- Fixes iOS decibel clamping, `isPlaying` state updates, and missing `MethodChannel` results in `setBalance` / `dB`
+
 ## [0.0.1] - 24/07/2020
 
 * First Stable Release

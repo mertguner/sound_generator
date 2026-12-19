@@ -3,7 +3,7 @@ import UIKit
 import XCTest
 
 
-@testable import sound_generator
+@testable import sound_generator_advanced
 
 // This demonstrates a simple unit test of the Swift portion of this plugin's implementation.
 //

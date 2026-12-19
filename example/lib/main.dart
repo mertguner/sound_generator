@@ -1,8 +1,8 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
-import 'package:sound_generator/sound_generator.dart';
-import 'package:sound_generator/waveTypes.dart';
+import 'package:sound_generator_advanced/sound_generator.dart';
+import 'package:sound_generator_advanced/wave_types.dart';
 
 void main() {
   runApp(const MyApp());
@@ -57,7 +57,7 @@ class _MyAppState extends State<MyApp> {
   double balance = 0;
   double volume = 1;
   double dB = 0;
-  waveTypes waveType = waveTypes.SINUSOIDAL;
+  WaveTypes waveType = WaveTypes.SINUSOIDAL;
   int sampleRate = 192000;
   List<int>? oneCycleData;
 
@@ -119,20 +119,20 @@ class _MyAppState extends State<MyApp> {
                       const SizedBox(height: 5),
                       const Text("Wave Form"),
                       Center(
-                          child: DropdownButton<waveTypes>(
+                          child: DropdownButton<WaveTypes>(
                               value: waveType,
-                              onChanged: (waveTypes? newValue) {
+                              onChanged: (WaveTypes? newValue) {
                                 setState(() {
                                   waveType = newValue!;
                                   SoundGenerator.setWaveType(waveType);
                                 });
                               },
                               items:
-                                  waveTypes.values.map((waveTypes classType) {
-                                return DropdownMenuItem<waveTypes>(
+                                  WaveTypes.values.map((WaveTypes classType) {
+                                return DropdownMenuItem<WaveTypes>(
                                     value: classType,
                                     child: Text(
-                                        classType.toString().split('.').last));
+                                        classType.name));
                               }).toList())),
                       const SizedBox(height: 5),
                       const Divider(

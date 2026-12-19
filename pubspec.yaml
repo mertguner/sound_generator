@@ -1,7 +1,9 @@
-name: sound_generator
+name: sound_generator_advanced
 description: Sound Generator is a procedural audio plugin for Flutter applications. It enables smooth frequency transitions and allows users to visualize signal waveforms in real-time
-version: 0.0.14
-homepage: https://github.com/mertguner/sound_generator.git
+version: 2.0.0
+homepage: https://github.com/nafiskabbo/sound_generator_advanced
+repository: https://github.com/nafiskabbo/sound_generator_advanced
+issue_tracker: https://github.com/nafiskabbo/sound_generator_advanced/issues
 
 platforms:
   android:
@@ -26,7 +28,7 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^5.0.0
+  flutter_lints: ^6.0.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
